@@ -2,6 +2,15 @@
 
 **Candidate-Driven Intervention for Disciplined Execution in Local Computer-Use Agents** (AAAI 2027)
 
+[![arXiv](https://img.shields.io/badge/arXiv-2611.24977-b31b1b.svg)](https://arxiv.org/abs/2611.24977)
+
+<p align="center">
+  <img src="assets/candid_demo.gif" width="820" alt="CANDID on OSWorld: Loop Recovery and unanimous DONE gating">
+</p>
+<p align="center"><sub>Two real OSWorld episodes of Qwen3-VL-30B-A3B with CANDID. First, repeated clicks on the
+terminal icon trigger Loop Recovery, which switches to the Ctrl+Alt+T shortcut. Then a premature
+DONE is rejected because one of four new samples disagrees; the agent continues and finishes the task.</sub></p>
+
 CANDID is an inference-time execution controller for local computer-use agents (CUAs). It leaves the
 agent's normal step untouched and intervenes only at two failure-prone points, reusing the agent's own
 model to sample *candidate actions*:
@@ -17,6 +26,8 @@ model to sample *candidate actions*:
   non-`DONE` candidate.
 
 `k` counts new samples. The original proposal is never a recovery candidate.
+
+<p align="center"><img src="assets/method.png" width="900" alt="CANDID overview"></p>
 
 Which modules a model uses is decided once from a label-free profiling rollout: Loop Recovery if the
 exact-action loop rate is ≥ 15%, DONE gating if DONE unanimity is < 83%.
@@ -35,6 +46,7 @@ candid/
 evaluation_examples/test_nogdrive_paper.json   # the 361 OSWorld tasks used in the paper
 scripts/run_paper.sh   # main-result runs
 tests/                 # unit tests (no OSWorld or GPU needed)
+assets/                # README figures
 ```
 
 CANDID is a plug-in for [OSWorld](https://github.com/xlang-ai/OSWorld): the adapters subclass OSWorld's
@@ -127,6 +139,8 @@ pytest tests
 ```
 
 ## Citation
+
+Paper: [arXiv:2611.24977](https://arxiv.org/abs/2611.24977)
 
 ```bibtex
 @inproceedings{lee2027candid,
