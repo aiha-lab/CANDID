@@ -5,11 +5,11 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2611.24977-b31b1b.svg)](https://arxiv.org/abs/2611.24977)
 
 <p align="center">
-  <img src="assets/candid_demo.gif" width="820" alt="CANDID on OSWorld: Loop Recovery and unanimous DONE gating">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/overview_dark.png">
+    <img src="assets/overview_light.png" width="900" alt="CANDID overview: ordinary steps run unchanged; a step that would repeat a loop goes to Loop Recovery, and a DONE proposal goes to unanimous DONE gating">
+  </picture>
 </p>
-<p align="center"><sub>Two real OSWorld episodes of Qwen3-VL-30B-A3B with CANDID. First, repeated clicks on the
-terminal icon trigger Loop Recovery, which switches to the Ctrl+Alt+T shortcut. Then a premature
-DONE is rejected because one of four new samples disagrees; the agent continues and finishes the task.</sub></p>
 
 CANDID is an inference-time execution controller for local computer-use agents (CUAs). It leaves the
 agent's normal step untouched and intervenes only at two failure-prone points, reusing the agent's own
@@ -27,7 +27,12 @@ model to sample *candidate actions*:
 
 `k` counts new samples. The original proposal is never a recovery candidate.
 
-<p align="center"><img src="assets/method.png" width="900" alt="CANDID overview"></p>
+<p align="center">
+  <img src="assets/candid_demo.gif" width="820" alt="CANDID on OSWorld: Loop Recovery and unanimous DONE gating">
+</p>
+<p align="center"><sub>Two real OSWorld episodes of Qwen3-VL-30B-A3B with CANDID. First, repeated clicks on the
+terminal icon trigger Loop Recovery, which switches to the Ctrl+Alt+T shortcut. Then a premature
+DONE is rejected because one of four new samples disagrees; the agent continues and finishes the task.</sub></p>
 
 Which modules a model uses is decided once from a label-free profiling rollout: Loop Recovery if the
 exact-action loop rate is ≥ 15%, DONE gating if DONE unanimity is < 83%.
