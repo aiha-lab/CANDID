@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "candid"
+version = "0.1.0"
+description = "CANDID: Candidate-Driven Intervention for Disciplined Execution in Local Computer-Use Agents"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = ["openai>=1.0", "Pillow"]
+
+[tool.setuptools.packages.find]
+include = ["candid*"]
