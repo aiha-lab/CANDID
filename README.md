@@ -148,11 +148,11 @@ pytest tests
 Paper: [arXiv:2611.24977](https://arxiv.org/abs/2611.24977)
 
 ```bibtex
-@inproceedings{lee2027candid,
-  title     = {{CANDID}: Candidate-Driven Intervention for Disciplined Execution in Local Computer-Use Agents},
-  author    = {Lee, Woongkyu and Choi, Jungwook},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year      = {2027}
+@article{lee2026candid,
+  title   = {{CANDID}: Candidate-Driven Intervention for Disciplined Execution in Local Computer-Use Agents},
+  author  = {Lee, Woongkyu and Choi, Jungwook},
+  journal = {arXiv preprint arXiv:2611.24977},
+  year    = {2026}
 }
 ```
 
